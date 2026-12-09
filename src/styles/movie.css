@@ -1,0 +1,2303 @@
+
+:root {
+  --background: #050509;
+  --text: #f6e1ca;
+  --accent: #d4aa83;
+}
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+
+.movie-player {
+  width: 100%;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background: #050509;
+}
+
+/* ==============================
+   SCENE LAYOUT
+============================== */
+
+.intro-scene,
+.classroom-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 32px;
+  overflow: hidden;
+}
+
+/* ==============================
+   CINEMATIC OPENING
+============================== */
+
+.intro-scene {
+  background: radial-gradient(
+    ellipse at 50% 75%,
+    #39283e 0%,
+    #141321 45%,
+    #050509 85%
+  );
+}
+
+.intro-content,
+.chapter-content {
+  position: relative;
+  z-index: 5;
+  max-width: 850px;
+  width: 100%;
+}
+
+.eyebrow,
+.chapter-number {
+  font-size: 11px;
+  letter-spacing: 5px;
+  opacity: 0.65;
+  margin-bottom: 32px;
+}
+
+.movie-title {
+  font-size: clamp(32px, min(8vw, 13dvh), 100px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+  text-shadow: 0 0 45px #dca87a55;
+}
+
+.movie-subtitle {
+  margin-top: 28px;
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.8;
+  opacity: 0.7;
+}
+
+/* ==============================
+   PLAY BUTTON
+============================== */
+
+.play-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+  padding: 16px 32px;
+  border: 1px solid var(--accent);
+  border-radius: 40px;
+  color: var(--text);
+  background: #ffffff05;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.play-button:hover {
+  background: #d4aa8320;
+  box-shadow: 0 0 35px #d4aa8340;
+  transform: scale(1.05);
+}
+
+.play-button:active {
+  transform: scale(0.97);
+}
+
+.dedication {
+  margin-top: 30px;
+  font-size: 12px;
+  font-style: italic;
+  opacity: 0.4;
+}
+
+/* ==============================
+   FLOATING PARTICLES
+============================== */
+
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ffdeb2;
+  box-shadow: 0 0 8px #ffbf7b;
+  animation: float-particle 10s infinite linear;
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+}
+
+/* ==============================
+   CINEMATIC BLACK BARS
+============================== */
+
+.film-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 5vh;
+  background: #000;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.film-bar-top {
+  top: 0;
+}
+
+.film-bar-bottom {
+  bottom: 0;
+}
+
+/* ==============================
+   FILM GRAIN EFFECT
+============================== */
+
+.film-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0.04;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ==============================
+   CHAPTER TITLE
+============================== */
+
+.chapter-title {
+  font-size: clamp(40px, 7vw, 80px);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.chapter-narration {
+  margin-top: 30px;
+  font-size: 18px;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* ==============================
+   CHAPTER I — THE FIRST GLANCE
+============================== */
+
+.classroom-scene {
+  background: #050509;
+}
+
+.classroom-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+/* Dark cinematic overlay */
+
+.classroom-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    #00000020,
+    transparent 40%,
+    #000000b0
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ==============================
+   CINEMATIC SUBTITLES
+============================== */
+
+.cinematic-subtitle {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1000px;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(16px, 2.2vw, 26px);
+  font-style: italic;
+  color: #fff5e8;
+  text-shadow: 0 2px 12px #000;
+  line-height: 1.6;
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 600px) {
+
+  .eyebrow,
+  .chapter-number {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+  }
+
+  .intro-scene,
+  .classroom-scene {
+    padding: 24px;
+  }
+
+  .movie-title {
+    font-size: clamp(32px, 10vw, 56px);
+  }
+
+  .movie-subtitle {
+    font-size: 14px;
+    margin-top: 20px;
+  }
+
+  .play-button {
+    margin-top: 30px;
+    padding: 14px 26px;
+  }
+
+  .dedication {
+    margin-top: 24px;
+  }
+
+  .classroom-art {
+    object-fit: contain;
+  }
+
+  .cinematic-subtitle {
+    bottom: 15%;
+    font-size: 16px;
+    width: 88%;
+  }
+
+  .chapter-title {
+    font-size: 40px;
+  }
+
+  .film-bar {
+    height: 4vh;
+  }
+}
+
+/* ==============================
+   SHORT BROWSER WINDOWS
+============================== */
+
+@media (max-height: 600px) {
+
+  .eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .movie-title {
+    font-size: clamp(28px, 10dvh, 65px);
+  }
+
+  .movie-subtitle {
+    margin-top: 16px;
+  }
+
+  .play-button {
+    margin-top: 20px;
+    padding: 12px 24px;
+  }
+
+  .dedication {
+    margin-top: 16px;
+  }
+}
+
+
+/* =====================================
+   CHAPTER I — CINEMATIC SEQUENCE
+===================================== */
+
+.classroom-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #050509;
+  isolation: isolate;
+}
+
+/* CHAPTER INTRODUCTION */
+
+.classroom-chapter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  z-index: 12;
+  opacity: 0;
+}
+
+/* INDIVIDUAL CINEMATIC SHOTS */
+
+.cinematic-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+/* CINEMATIC LIGHTING */
+
+.classroom-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(0, 0, 0, 0.25) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 55%,
+      rgba(0, 0, 0, 0.65)
+    );
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* HEARTBEAT VISUAL EFFECT */
+
+.heartbeat-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(180, 35, 65, 0.55) 100%
+  );
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* CINEMATIC SUBTITLES */
+
+.cinematic-subtitle {
+  position: absolute;
+  bottom: 12%;
+  left: 5%;
+  width: 90%;
+  max-width: none;
+  transform: translateY(8px);
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2.3vw, 28px);
+  font-style: italic;
+  color: #fff5e8;
+  line-height: 1.6;
+  text-shadow:
+    0 2px 8px #000,
+    0 4px 20px #000;
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* FLOATING CLASSROOM DUST */
+
+.classroom-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dust-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ffe1a6;
+  box-shadow: 0 0 7px #ffcc80;
+  animation: classroom-drift 9s infinite linear;
+}
+
+@keyframes classroom-drift {
+  0% {
+    transform: translate(0, 30px);
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 0.6;
+  }
+
+  70% {
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translate(25px, -90px);
+    opacity: 0;
+  }
+}
+
+/* CHAPTER ENDING */
+
+.classroom-ending,
+.next-chapter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  background: #050509;
+  opacity: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.ending-line-one,
+.ending-line-two {
+  font-size: clamp(22px, 3.5vw, 42px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #f6e1ca;
+}
+
+.ending-line-two {
+  margin-top: 18px;
+  color: #d4aa83;
+}
+
+/* MOBILE OPTIMISATION */
+
+@media (max-width: 600px) {
+
+  .cinematic-shot {
+    object-fit: contain;
+  }
+
+  .cinematic-subtitle {
+    bottom: 18%;
+    font-size: 17px;
+  }
+
+  .ending-line-one,
+  .ending-line-two {
+    font-size: 25px;
+  }
+
+  .next-chapter .chapter-title {
+    font-size: 36px;
+  }
+}
+
+
+/* ======================================
+   CHAPTER II — AN UNEXPECTED HIEEE
+====================================== */
+
+.message-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #050509;
+}
+
+.message-chapter,
+.message-ending,
+.message-next-chapter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  background: #050509;
+  opacity: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+/* CINEMATIC ARTWORK */
+
+.message-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.message-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 40%,
+      #00000055 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 50%,
+      #00000099
+    );
+  z-index: 3;
+  pointer-events: none;
+}
+
+.notification-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    #a7c5ff44,
+    transparent 65%
+  );
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* INTERACTIVE PHONE OVERLAY */
+
+.phone-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at center,
+    #302637,
+    #050509 80%
+  );
+  animation: phone-reveal 1s ease both;
+}
+
+@keyframes phone-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.story-phone {
+  position: relative;
+  width: min(330px, 86vw);
+  height: min(610px, 78dvh);
+  border: 5px solid #48434c;
+  border-radius: 38px;
+  overflow: hidden;
+  background: #101b21;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  box-shadow:
+    0 0 0 3px #151419,
+    0 25px 80px #000a,
+    0 0 80px #c8996420;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 22px;
+  background: #050505;
+  border-radius: 20px;
+  z-index: 5;
+}
+
+.phone-status {
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 17px;
+  font-size: 11px;
+}
+
+/* LOCK SCREEN */
+
+.phone-lockscreen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 15px;
+  background: linear-gradient(
+    160deg,
+    #15172f,
+    #4b354d,
+    #1b1c31
+  );
+}
+
+.phone-lockscreen h2 {
+  font-size: clamp(40px, 8vh, 65px);
+  font-weight: 300;
+  margin-top: 15px;
+}
+
+.phone-lockscreen > p {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 8px;
+}
+
+.incoming-notification {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 35px;
+  padding: 16px 12px;
+  border: 1px solid #ffffff20;
+  border-radius: 17px;
+  background: #ffffff18;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(15px);
+  animation: notification-arrive 0.7s ease both;
+}
+
+@keyframes notification-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification-icon {
+  font-size: 25px;
+}
+
+.incoming-notification strong {
+  font-size: 12px;
+}
+
+.incoming-notification p {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.incoming-notification small {
+  display: block;
+  margin-top: 8px;
+  opacity: 0.6;
+}
+
+/* CHAT INTERFACE */
+
+.story-chat {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  background: #202c33;
+  border-bottom: 1px solid #ffffff10;
+}
+
+.chat-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #45535c;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.chat-header strong {
+  font-size: 15px;
+}
+
+.chat-header p {
+  font-size: 11px;
+  margin-top: 4px;
+  color: #9ec9b0;
+}
+
+.chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 12px;
+  background-color: #0b141a;
+  background-image: radial-gradient(
+    #ffffff09 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.chat-bubble {
+  max-width: 85%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  animation: bubble-appear 0.4s ease both;
+}
+
+.chat-bubble.her {
+  align-self: flex-start;
+  background: #202c33;
+  border-top-left-radius: 2px;
+}
+
+.chat-bubble.him {
+  align-self: flex-end;
+  background: #005c4b;
+  border-top-right-radius: 2px;
+}
+
+.chat-time {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  text-align: right;
+  opacity: 0.55;
+}
+
+@keyframes bubble-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* TYPING INDICATOR */
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12px;
+  width: fit-content;
+  background: #202c33;
+  border-radius: 12px;
+}
+
+.typing-indicator span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a8b5bd;
+  animation: typing-dot 1.2s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* CHAT BUTTON */
+
+.chat-footer {
+  padding: 12px;
+  background: #202c33;
+}
+
+.chat-footer button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  background: #005c4b;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.chat-footer button:hover {
+  background: #087c65;
+}
+
+.phone-home-bar {
+  width: 95px;
+  height: 4px;
+  border-radius: 5px;
+  background: #ffffffaa;
+  margin: 8px auto;
+  flex-shrink: 0;
+}
+
+.phone-hint {
+  margin-top: 16px;
+  color: #f6e1ca;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.6;
+}
+
+/* ENDING NARRATION */
+
+.message-ending-first,
+.message-ending-second {
+  font-size: clamp(23px, 3.5vw, 42px);
+  font-style: italic;
+  line-height: 1.7;
+  color: #f6e1ca;
+}
+
+.message-ending-second {
+  margin-top: 20px;
+  color: #d4aa83;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  .message-shot {
+    object-fit: contain;
+  }
+
+  .message-scene .cinematic-subtitle {
+    bottom: 16%;
+    font-size: 17px;
+  }
+
+  .story-phone {
+    height: min(610px, 76dvh);
+  }
+
+  .message-next-chapter .chapter-title {
+    font-size: 35px;
+  }
+
+  .phone-hint {
+    font-size: 11px;
+  }
+}
+
+
+/* ======================================
+   CHAPTER III — CONNECTION
+====================================== */
+
+.connection-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #050509;
+}
+
+.connection-chapter,
+.connection-ending,
+.connection-next {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  background: #050509;
+  opacity: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+/* CINEMATIC ARTWORK */
+
+.connection-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.connection-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 40%,
+      #00000055 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 50%,
+      #00000099
+    );
+}
+
+/* MORNING NOTIFICATION */
+
+.morning-message {
+  position: absolute;
+  top: 14%;
+  right: 8%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px;
+  border: 1px solid #ffffff30;
+  border-radius: 18px;
+  background: #161820b5;
+  backdrop-filter: blur(18px);
+  color: white;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 10px 40px #00000040;
+  opacity: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.morning-message-icon {
+  font-size: 28px;
+}
+
+.morning-message small {
+  font-size: 11px;
+  color: #ffffff99;
+}
+
+.morning-message p {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+/* FLOATING CONVERSATIONS */
+
+.floating-chat {
+  position: absolute;
+  top: 9%;
+  bottom: 23%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(340px, 85vw);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+
+  z-index: 8;
+  pointer-events: none;
+}
+
+.floating-message {
+  max-width: 85%;
+  padding: 10px 18px;
+  border-radius: 18px;
+  font-family: Arial, sans-serif;
+  font-size: clamp(12px, 1.3vw, 15px);
+  line-height: 1.4;
+  opacity: 0;
+  color: #fff;
+
+  backdrop-filter: blur(15px);
+  box-shadow: 0 5px 25px #00000030;
+}
+
+.floating-message.her {
+  align-self: flex-start;
+  background: #303039e8;
+  border: 1px solid #ffffff15;
+  border-bottom-left-radius: 4px;
+}
+
+.floating-message.him {
+  align-self: flex-end;
+  background: #125e50e8;
+  border: 1px solid #ffffff15;
+  border-bottom-right-radius: 4px;
+}
+
+/* DIGITAL CLOCK */
+
+.connection-clock {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+  color: #fff5e8;
+  opacity: 0;
+  z-index: 8;
+  pointer-events: none;
+
+  text-shadow: 0 3px 30px #000;
+}
+
+.connection-clock p {
+  font-size: clamp(12px, 1.5vw, 18px);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.connection-clock span {
+  display: block;
+  margin: 15px 0;
+  font-size: clamp(65px, 12vw, 150px);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 6px;
+}
+
+.connection-clock small {
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* PHONE CALL INTERFACE */
+
+.call-interface {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: min(270px, 80vw);
+  padding: 25px;
+  border-radius: 24px;
+  border: 1px solid #ffffff25;
+  background: #080c17b5;
+  backdrop-filter: blur(15px);
+
+  text-align: center;
+  opacity: 0;
+  z-index: 8;
+  pointer-events: none;
+  box-shadow: 0 15px 60px #00000055;
+}
+
+.call-label {
+  color: #9ee4b8;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.call-timer {
+  margin-top: 15px;
+  font-family: Arial, sans-serif;
+  font-size: clamp(25px, 4vw, 40px);
+  font-variant-numeric: tabular-nums;
+  color: #fff5e8;
+  font-weight: 300;
+}
+
+.call-waveform {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 15px;
+}
+
+.call-waveform span {
+  width: 3px;
+  height: var(--wave-height);
+  border-radius: 5px;
+  background: #b6e5ce;
+  box-shadow: 0 0 8px #8dd7af55;
+
+  animation: call-wave 1s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes call-wave {
+  0%, 100% {
+    transform: scaleY(0.25);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.call-caption {
+  margin-top: 10px;
+  font-size: 13px;
+  font-style: italic;
+  color: #ffffffaa;
+}
+
+/* EMOTIONAL FINALE */
+
+.connection-ending {
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    #39263d 0%,
+    #15121e 45%,
+    #050509 85%
+  );
+}
+
+.connection-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fell-first {
+  position: relative;
+  font-size: clamp(25px, 4vw, 45px);
+  font-style: italic;
+  color: #f6e1ca;
+  opacity: 0;
+}
+
+.fell-harder {
+  position: relative;
+  margin-top: 30px;
+  font-size: clamp(38px, 7vw, 85px);
+  font-style: italic;
+  font-weight: 400;
+  color: #e9bb91;
+  text-shadow: 0 0 50px #d4aa8355;
+  opacity: 0;
+}
+
+.connection-heart {
+  position: relative;
+  margin-top: 35px;
+  font-size: 45px;
+  color: #e5b49c;
+  text-shadow: 0 0 25px #e5b49c66;
+  opacity: 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  .connection-shot {
+    object-fit: contain;
+  }
+
+  .connection-scene .cinematic-subtitle {
+    bottom: 13%;
+    font-size: 17px;
+  }
+
+  .morning-message {
+    top: 16%;
+    right: 5%;
+    padding: 12px 16px;
+  }
+
+  .floating-chat {
+    width: 80%;
+    gap: 6px;
+  }
+
+  .floating-message {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  .connection-clock p {
+    letter-spacing: 2px;
+  }
+
+  .call-interface {
+    padding: 18px;
+    width: 230px;
+  }
+
+  .fell-harder {
+    margin-top: 22px;
+  }
+}
+
+
+/* =====================================
+   CHAPTER IV — THROUGH MY EYES
+===================================== */
+
+.memories-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #08070b;
+  color: #f6e1ca;
+}
+
+/* CINEMATIC BACKGROUND */
+
+.memories-background {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 70%,
+      #6b403b35,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      #86623f25,
+      transparent 50%
+    ),
+    #08070b;
+}
+
+/* FLOATING GOLDEN PARTICLES */
+
+.memories-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.memory-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #e9bb91;
+  box-shadow: 0 0 9px #e9bb91;
+  animation: memory-float 8s infinite linear;
+}
+
+@keyframes memory-float {
+  0% {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+}
+
+/* CHAPTER INTRODUCTION */
+
+.memories-chapter,
+.memories-opening-line,
+.memories-next-chapter {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+  text-align: center;
+  z-index: 10;
+  opacity: 0;
+}
+
+.memories-opening-line {
+  font-size: clamp(20px, 3vw, 36px);
+  font-family: Georgia, serif;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* INDIVIDUAL SHOTS */
+
+.memory-shot {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7vh 20px 15vh;
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.memory-frame {
+  position: relative;
+  overflow: hidden;
+
+  width: fit-content;
+  max-width: 90vw;
+  max-height: 69vh;
+
+  box-shadow:
+    0 20px 70px #00000088,
+    0 0 60px #d5a16b12;
+
+  will-change: transform;
+}
+
+.memory-media {
+  display: block;
+
+  width: auto;
+  height: auto;
+  max-width: 85vw;
+  max-height: 65vh;
+
+  object-fit: contain;
+
+  filter:
+    brightness(1.025)
+    contrast(1.025)
+    saturate(0.98);
+
+  transform-origin: center;
+}
+
+/* ELEGANT PORTRAITS */
+
+.memory-frame-portrait {
+  border-radius: 6px;
+  border: 1px solid #e8c6a43b;
+}
+
+/* POLAROID PHOTOGRAPHS */
+
+.memory-frame-polaroid {
+  background: #f5e9d8;
+  padding: 12px 12px 0;
+  transform: rotate(-3deg);
+  max-height: 73vh;
+}
+
+.memory-frame-polaroid .memory-media {
+  max-height: 59vh;
+}
+
+.polaroid-note {
+  padding: 16px 6px;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(11px, 1.5vw, 16px);
+  font-style: italic;
+  color: #654e42;
+}
+
+/* FILM STRIP VIDEOS */
+
+.memory-frame-film {
+  background: #171417;
+  padding: 22px 12px;
+  border: 1px solid #ffffff18;
+}
+
+.memory-frame-film::before,
+.memory-frame-film::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9px;
+  z-index: 3;
+
+  background: repeating-linear-gradient(
+    to right,
+    #d5c8b6 0px,
+    #d5c8b6 10px,
+    transparent 10px,
+    transparent 22px
+  );
+
+  opacity: 0.65;
+}
+
+.memory-frame-film::before {
+  top: 6px;
+}
+
+.memory-frame-film::after {
+  bottom: 6px;
+}
+
+/* WIDESCREEN VIDEO */
+
+.memory-frame-wide {
+  width: min(1100px, 90vw);
+  border: 1px solid #ffffff20;
+  border-radius: 5px;
+}
+
+.memory-frame-wide .memory-media {
+  width: 100%;
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+}
+
+/* EMOTIONAL CAPTIONS */
+
+.memory-caption {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 90%;
+  max-width: 900px;
+  text-align: center;
+
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 2.4vw, 32px);
+  line-height: 1.4;
+
+  color: #f6e1ca;
+  text-shadow: 0 3px 20px #000;
+
+  opacity: 0;
+}
+
+/* GRAND COLLAGE */
+
+.memory-collage {
+  position: absolute;
+  inset: 8% 5%;
+  opacity: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.collage-photo {
+  position: absolute;
+  width: clamp(90px, 19vw, 230px);
+  padding: 8px 8px 0;
+
+  background: #f5e9d8;
+  box-shadow: 0 10px 35px #00000088;
+  opacity: 0;
+}
+
+.collage-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.collage-note {
+  color: #8c5e59;
+  font-size: 20px;
+  text-align: center;
+  padding: 6px;
+}
+
+.collage-photo-1 {
+  left: 6%;
+  top: 5%;
+}
+
+.collage-photo-2 {
+  left: 28%;
+  top: 1%;
+}
+
+.collage-photo-3 {
+  left: 53%;
+  top: 4%;
+}
+
+.collage-photo-4 {
+  right: 1%;
+  top: 17%;
+}
+
+.collage-photo-5 {
+  left: 17%;
+  bottom: 1%;
+}
+
+.collage-photo-6 {
+  left: 42%;
+  bottom: 0;
+}
+
+.collage-photo-7 {
+  right: 9%;
+  bottom: 0;
+}
+
+/* FINAL HEART */
+
+.memories-final-heart {
+  position: absolute;
+  right: 12%;
+  top: 45%;
+  font-size: clamp(35px, 6vw, 75px);
+  color: #e9bb91;
+  text-shadow: 0 0 40px #e9bb9166;
+  opacity: 0;
+  transform: scale(0.6);
+  z-index: 8;
+}
+
+/* AUDIO PLAYBACK FALLBACK */
+
+.memories-play-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+
+  padding: 25px;
+  background: #08070bf5;
+  text-align: center;
+}
+
+.memories-play-overlay p {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(20px, 3vw, 30px);
+}
+
+.memories-play-overlay button {
+  padding: 14px 28px;
+  border: 1px solid #b18c70;
+  border-radius: 40px;
+
+  background: #ffffff08;
+  color: #f6e1ca;
+
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+
+  transition: background 0.3s;
+}
+
+.memories-play-overlay button:hover {
+  background: #ffffff15;
+}
+
+/* NEXT CHAPTER */
+
+.memories-next-chapter {
+  background: #08070b;
+  opacity: 1;
+  animation: memories-next-fade 2s both;
+}
+
+.memories-next-chapter > p:last-child {
+  margin-top: 25px;
+  color: #e9bb91;
+  font-size: 20px;
+  letter-spacing: 4px;
+}
+
+@keyframes memories-next-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  .memory-shot {
+    padding: 8vh 12px 18vh;
+  }
+
+  .memory-media {
+    max-width: 86vw;
+    max-height: 59vh;
+  }
+
+  .memory-frame-polaroid {
+    padding: 8px 8px 0;
+  }
+
+  .memory-frame-polaroid .memory-media {
+    max-height: 55vh;
+  }
+
+  .memory-caption {
+    bottom: 12%;
+    font-size: 19px;
+  }
+
+  .memory-collage {
+    inset: 18% 3%;
+  }
+
+  .collage-photo {
+    width: 31vw;
+    padding: 5px 5px 0;
+  }
+
+  .collage-photo-1 {
+    left: 2%;
+    top: 0;
+  }
+
+  .collage-photo-2 {
+    left: 35%;
+    top: 3%;
+  }
+
+  .collage-photo-3 {
+    left: 64%;
+    top: 0;
+  }
+
+  .collage-photo-4 {
+    right: 0;
+    top: 38%;
+  }
+
+  .collage-photo-5 {
+    left: 2%;
+    bottom: 0;
+  }
+
+  .collage-photo-6 {
+    left: 35%;
+    bottom: 2%;
+  }
+
+  .collage-photo-7 {
+    right: 0;
+    bottom: 0;
+  }
+
+  .memories-final-heart {
+    right: 5%;
+    top: 20%;
+  }
+}
+
+
+/* ======================================
+   CHAPTER IV — CINEMATIC UPGRADE
+====================================== */
+
+/* IMMERSIVE FULLSCREEN BACKGROUND */
+
+.memory-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.memory-ambient img,
+.memory-ambient video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transform: scale(1.18);
+
+  filter:
+    blur(35px)
+    brightness(0.65)
+    saturate(1.15);
+}
+
+.memory-ambient-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 15%,
+      rgba(8, 5, 10, 0.65) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      #00000020,
+      transparent 40%,
+      #00000080
+    );
+
+  pointer-events: none;
+}
+
+/* LARGER FOREGROUND MEDIA */
+
+.memory-shot {
+  isolation: isolate;
+  padding: 6vh 20px 13vh;
+}
+
+.memory-frame {
+  position: relative;
+  z-index: 2;
+
+  max-width: 94vw;
+  max-height: 80vh;
+
+  box-shadow:
+    0 25px 90px #00000099,
+    0 0 80px #eac39520;
+}
+
+.memory-media {
+  max-width: 90vw;
+  max-height: 73vh;
+
+  object-fit: contain;
+}
+
+/* LARGE VIDEO POLAROID */
+
+.memory-frame-video-polaroid {
+  padding: 12px 12px 0;
+
+  background: linear-gradient(
+    135deg,
+    #fff5e7,
+    #e9d9c4
+  );
+
+  border-radius: 3px;
+  transform: rotate(-3deg);
+
+  box-shadow:
+    0 30px 90px #00000088,
+    0 0 60px #eac39530;
+}
+
+.memory-frame-video-polaroid .memory-media {
+  display: block;
+
+  width: auto;
+  height: 66vh;
+
+  max-width: 82vw;
+  max-height: 66vh;
+
+  object-fit: contain;
+  background: #171417;
+}
+
+.memory-frame-video-polaroid .polaroid-note {
+  padding: 15px 10px 18px;
+
+  color: #795c50;
+  font-size: clamp(13px, 1.5vw, 19px);
+  font-style: italic;
+  font-family: Georgia, serif;
+}
+
+/* LARGER PHOTO POLAROIDS */
+
+.memory-frame-polaroid .memory-media {
+  max-height: 65vh;
+}
+
+/* FULLSCREEN LANDSCAPE VIDEO */
+
+.memory-shot-film2 {
+  padding: 5vh 0;
+}
+
+.memory-frame-wide {
+  width: 100vw;
+  max-width: 100vw;
+  height: 90vh;
+  max-height: 90vh;
+
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.memory-frame-wide .memory-media {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+
+  object-fit: contain;
+}
+
+/* GOLDEN PARTICLES ABOVE THE MEDIA */
+
+.memories-particles {
+  z-index: 9;
+  opacity: 0.7;
+}
+
+.memory-particle {
+  width: 3px;
+  height: 3px;
+  background: #ffdfb3;
+
+  box-shadow:
+    0 0 8px #ffdfb3,
+    0 0 15px #e7b779;
+}
+
+/* MORE READABLE CAPTIONS */
+
+.memory-caption {
+  z-index: 5;
+  bottom: 8%;
+  text-shadow:
+    0 2px 10px #000,
+    0 4px 25px #000;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  .memory-ambient img,
+  .memory-ambient video {
+    filter:
+      blur(25px)
+      brightness(0.55)
+      saturate(1.1);
+  }
+
+  .memory-frame-video-polaroid {
+    padding: 8px 8px 0;
+    max-width: 90vw;
+  }
+
+  .memory-frame-video-polaroid .memory-media {
+    width: auto;
+    height: auto;
+    max-width: 84vw;
+    max-height: 65vh;
+  }
+
+  .memory-frame-polaroid .memory-media {
+    max-height: 60vh;
+  }
+
+  .memory-caption {
+    bottom: 10%;
+    font-size: 19px;
+  }
+
+  .memory-frame-wide {
+    height: 85vh;
+  }
+}
+
+
+/* =====================================
+   CINEMATIC OPENING SCREEN
+===================================== */
+
+.movie-start-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #08070e;
+  color: #fff1df;
+}
+
+.start-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    #382436 0%,
+    #15101f 45%,
+    #08070e 80%
+  );
+}
+
+.start-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 24px;
+  animation: startReveal 2s ease forwards;
+}
+
+.start-eyebrow {
+  font-size: clamp(9px, 1.1vw, 14px);
+  letter-spacing: 5px;
+  color: #d9b98c;
+  margin-bottom: 30px;
+}
+
+.start-content h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(38px, 5.5vw, 85px);
+  line-height: 1.15;
+  margin: 0;
+  text-shadow: 0 0 45px #e6bd9830;
+}
+
+.start-description {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 2vw, 28px);
+  color: #d7bcb4;
+  margin: 24px 0 40px;
+}
+
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 17px 35px;
+  border: 1px solid #d5b38b;
+  border-radius: 50px;
+  background: #ffffff08;
+  color: #f8dfbd;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+}
+
+.start-button:hover {
+  background: #d5b38b22;
+  box-shadow: 0 0 35px #d5b38b33;
+  transform: translateY(-3px);
+}
+
+.start-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.start-headphones {
+  margin-top: 22px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: #aa9ba9;
+}
+
+/* FLOATING GOLDEN PARTICLES */
+
+.start-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.start-particles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe0ae;
+  box-shadow: 0 0 12px #ffe0ae;
+  animation: startFloat 8s ease-in-out infinite;
+}
+
+@keyframes startFloat {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes startReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* GLOBAL SOUND CONTROL */
+
+.movie-sound-toggle {
+  position: absolute;
+  right: 25px;
+  top: 8vh;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  background: #00000040;
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.movie-sound-toggle:hover {
+  background: #ffffff20;
+  transform: scale(1.08);
+}
+
+@media (max-width: 600px) {
+  .start-eyebrow {
+    letter-spacing: 3px;
+  }
+
+  .movie-sound-toggle {
+    right: 15px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Prevent cinematic images from flashing */
+
+.cinematic-shot,
+.message-shot,
+.connection-shot {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* =====================================
+   CHAPTER I — PREVENT IMAGE FLASHING
+===================================== */
+
+.classroom-scene {
+  background: #08080c;
+  overflow: hidden;
+}
+
+.classroom-scene .cinematic-shot,
+.classroom-scene .cinematic-subtitle,
+.classroom-chapter,
+.classroom-ending,
+.ending-line-one,
+.ending-line-two,
+.heartbeat-glow {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.classroom-scene .cinematic-shot {
+  transition: none;
+  backface-visibility: hidden;
+}
+
+/* =====================================
+   CHAPTER III — PREVENT IMAGE FLASHING
+===================================== */
+
+.connection-scene {
+  background: #08080c;
+  overflow: hidden;
+}
+
+.connection-scene .connection-shot,
+.connection-scene .cinematic-subtitle,
+.connection-scene .connection-chapter,
+.connection-scene .morning-message,
+.connection-scene .floating-message,
+.connection-scene .connection-clock,
+.connection-scene .call-interface,
+.connection-scene .connection-ending,
+.connection-scene .fell-first,
+.connection-scene .fell-harder,
+.connection-scene .connection-heart {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.connection-scene .connection-shot {
+  transition: none;
+  backface-visibility: hidden;
+}
+
+/* =====================================
+   CHAPTER II — PREVENT IMAGE FLASHING
+===================================== */
+
+.message-scene {
+  background: #08080c;
+  overflow: hidden;
+}
+
+.message-scene .message-shot,
+.message-scene .cinematic-subtitle,
+.message-scene .message-chapter,
+.message-scene .message-ending,
+.message-scene .message-ending-first,
+.message-scene .message-ending-second,
+.message-scene .notification-glow {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.message-scene .message-shot {
+  transition: none;
+  backface-visibility: hidden;
+}
+
+
+
+
+
