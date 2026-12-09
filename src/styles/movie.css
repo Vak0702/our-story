@@ -2297,6 +2297,15 @@ body {
   backface-visibility: hidden;
 }
 
+.intro-button {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-flex !important;
+  position: relative;
+  z-index: 25;
+  pointer-events: auto;
+}
+
 
 
 

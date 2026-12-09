@@ -1,0 +1,21 @@
+.movie-credits-scene{position:absolute;inset:0;overflow:hidden;background:#08080c;color:#f5eee2;isolation:isolate;font-family:Georgia,serif}
+.credits-roll{position:absolute;top:0;left:5%;width:49%;text-align:center;visibility:visible;will-change:transform;z-index:2}
+.credits-entry{margin:0 0 65px;padding:0 12px}
+.credits-entry p{font:11px/1.5 system-ui,sans-serif;letter-spacing:3px;color:#c5a778;margin:0 0 14px}
+.credits-entry h2{font-size:clamp(21px,3vw,38px);font-weight:400;line-height:1.5;white-space:pre-line;margin:0}
+.credits-entry small{display:block;color:#b9b0a8;font-size:15px;font-style:italic;margin-top:12px}
+.credits-stills{position:absolute;right:5%;top:22%;width:40%;height:56%;overflow:hidden;border-radius:4px}
+.credits-stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.5s ease;filter:brightness(.85)}
+.credits-stills img.active{opacity:1}
+.credits-edge{position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(#08080c,transparent 16%,transparent 82%,#08080c)}
+.credits-skip,.credits-replay{border:1px solid #76634e;border-radius:30px;background:#17151a;color:#f3d9ab;padding:12px 20px;cursor:pointer;font:14px system-ui,sans-serif;display:inline-flex;align-items:center;gap:9px}
+.credits-skip{position:absolute;right:5%;bottom:9%;z-index:5}
+.credits-post{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:35px;padding:24px;animation:credits-in 1s ease both}
+.credits-notification{width:min(100%,390px);box-sizing:border-box;background:#0b141a;border:1px solid #263b40;border-radius:18px;padding:18px;font:16px/1.5 system-ui,sans-serif;box-shadow:0 15px 60px #0008}
+.credits-notification header{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:#25d366}
+.credits-notification header small{margin-left:auto;color:#aab5ba}
+.credits-bubble{background:#005c4b;border-radius:10px;padding:15px;color:#fff}
+.credits-replay{animation:credits-in 1s 2s both}
+@keyframes credits-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.credits-roll{left:5%;width:90%}.credits-stills{inset:0;width:100%;height:100%;opacity:.13}.credits-entry{margin-bottom:48px}.credits-skip{bottom:8%}}
+@media(prefers-reduced-motion:reduce){.credits-stills img{transition:none}.credits-post,.credits-replay{animation:none}}

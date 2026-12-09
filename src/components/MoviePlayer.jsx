@@ -9,6 +9,8 @@ import Connection from "../scenes/Connection";
 import Memories from "../scenes/Memories";
 
 import audioManager from "../utils/audioManager";
+import Birthday from "../scenes/birthday";
+import Credits from "../scenes/credits";
 
 export default function MoviePlayer() {
   const [currentScene, setCurrentScene] = useState("intro");
@@ -38,6 +40,10 @@ export default function MoviePlayer() {
         break;
 
       case "memories":
+        audioManager.stopMusic(0);
+        break;
+
+      case "birthday":
         audioManager.stopMusic(0);
         break;
 
@@ -145,7 +151,19 @@ export default function MoviePlayer() {
           )}
 
           {currentScene === "memories" && (
-            <Memories />
+            <Memories
+              onComplete={() => changeScene("birthday")}
+            />
+          )}
+
+          {currentScene === "birthday" && (
+            <Birthday
+              onComplete={() => changeScene("credits")}
+            />
+          )}
+
+          {currentScene === "credits" && (
+            <Credits />
           )}
 
           {currentScene !== "memories" && (

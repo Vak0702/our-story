@@ -140,7 +140,6 @@ export default function Memories({ onComplete }) {
   const completedRef = useRef(false);
 
   const [needsPlay, setNeedsPlay] = useState(false);
-  const [finished, setFinished] = useState(false);
   const [audioError, setAudioError] = useState(false);
 
   useGSAP(() => {
@@ -359,14 +358,16 @@ export default function Memories({ onComplete }) {
 
       if (time >= DURATION && !completedRef.current) {
         completedRef.current = true;
+        active = false;
+        gsap.ticker.remove(synchronize);
 
+        audio.volume = 0;
         audio.pause();
 
         Object.values(videosRef.current).forEach(
           (video) => video?.pause()
         );
 
-        setFinished(true);
         onComplete?.();
       }
     }
@@ -567,20 +568,6 @@ export default function Memories({ onComplete }) {
           <button onClick={() => window.location.reload()}>
             Retry
           </button>
-        </div>
-      )}
-
-      {/* NEXT CHAPTER */}
-
-      {finished && (
-        <div className="memories-next-chapter">
-          <p className="chapter-number">CHAPTER V</p>
-
-          <h2 className="chapter-title">
-            A Day Made Just for You
-          </h2>
-
-          <p>11th March ♡</p>
         </div>
       )}
 
