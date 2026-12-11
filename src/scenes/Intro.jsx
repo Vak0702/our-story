@@ -11,7 +11,7 @@ export default function Intro({ onComplete }) {
   const started = useRef(false);
 
   useGSAP(() => {
-    gsap.from(".intro-element", {
+    gsap.from(".intro-element:not(.intro-button)", {
       opacity: 0,
       y: 25,
       filter: "blur(8px)",
@@ -19,6 +19,10 @@ export default function Intro({ onComplete }) {
       stagger: 0.6,
       ease: "power3.out",
     });
+    gsap.fromTo(".intro-button",
+      { opacity: 0, y: 15 },
+      { opacity: 1, visibility: "visible", y: 0, duration: 0.9, delay: 1.8, ease: "power2.out", clearProps: "opacity,visibility,transform" }
+    );
   }, { scope: container });
 
   const startMovie = () => {
@@ -84,10 +88,11 @@ export default function Intro({ onComplete }) {
         </p>
 
         <button
-          className="intro-element play-button"
+          type="button"
+          className="intro-element play-button intro-button"
           onClick={startMovie}
         >
-          <Play size={18} fill="currentColor" />
+          <Play size={20} />
           Play Our Story
         </button>
 

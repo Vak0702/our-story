@@ -107,7 +107,7 @@ body {
   background: #ffffff05;
   font-size: 14px;
   cursor: pointer;
-  transition: 0.4s;
+  transition: background 0.4s, box-shadow 0.4s;
 }
 
 .play-button:hover {
@@ -2297,16 +2297,13 @@ body {
   backface-visibility: hidden;
 }
 
-.intro-button {
-  opacity: 1 !important;
-  visibility: visible !important;
+
+/* Intro play control: scoped to the opening scene */
+.intro-scene .intro-button {
   display: inline-flex !important;
+  visibility: visible;
+  opacity: 1;
   position: relative;
-  z-index: 25;
+  z-index: 6;
   pointer-events: auto;
 }
-
-
-
-
-
